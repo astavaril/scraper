@@ -9,4 +9,4 @@ set -e
 
 cat $1 |
     pup 'body div json{}' |
-    jq '.[].children | { title: .[0].text, content: .[1].text }'
+    jq '.[].children | { title: (.[0].text | gsub("\\s+"; " ")), content: (.[1].text | gsub("\\s+"; " ")) }'

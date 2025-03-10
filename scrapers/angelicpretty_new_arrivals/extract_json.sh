@@ -11,6 +11,6 @@ set -e
 
 cat $1 | pup 'section.section--newArrival li.productList__card json{}' |
   jq '[.[] | {
-  image: (.. | objects | select(.tag? == "img") | .src // "N/A"), 
-  name: (.. | objects | select(.tag? == "h3") | .text // "N/A") 
+  image: (.. | objects | select(.tag? == "img") | .src // "N/A" | gsub("\\s+"; "")), 
+  name: (.. | objects | select(.tag? == "h3") | .text // "N/A" | gsub("\\s+"; ""))
 }]'
