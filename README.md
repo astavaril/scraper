@@ -30,28 +30,28 @@ Scrapers can be executed via the `run.sh` script by either passing the URL match
 
 Run via `--url`:
 ```sh
-run.sh --url https://www.example.com
+./run.sh --url https://example.com
 ```
 
 Run via `--scraper` (which is the name of the directory in `scrapers/` containing the `scraper_config.yml` file):
 ```sh
-run.sh --scraper example_com
+./run.sh --scraper example_com
 ```
 
 Execute a scraper against a URL other than the default:
 ```sh
-run.sh --scraper example_com --url https://www.example.com
+./run.sh --scraper example_com --url https://example.com
 ```
 
 Use a pipeline other than the default:
 ```sh
-run.sh --scraper example_com --pipeline html-to-text
+./run.sh --scraper example_com --pipeline html-to-text
 ```
 
 Set a custom output directory:
 ```sh
 # WARNING: This will overwrite any existing files in the output directory!
-run.sh --scraper example_com --output-dir ~/Desktop/snapshot-123
+./run.sh --scraper example_com --output-dir ~/Desktop/snapshot-123
 ```
 
 ## Development
